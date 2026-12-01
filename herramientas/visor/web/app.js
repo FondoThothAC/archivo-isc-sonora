@@ -209,7 +209,7 @@
     main.className = 'catalogo';
     main.replaceChildren(
       el('header', {}, el('h1', {}, 'Archivo ISC Sonora'),
-        el('p', {}, `Publicaciones históricas del ISC Sonora (issuu.com/iscsonora, 2012–2023) recuperadas de Wayback Machine por Fondo Thoth AC. Generado el ${catalogo.generado}.`),
+        el('p', {}, `Publicaciones históricas del ISC Sonora (issuu.com/iscsonora, 2012–2023) recuperadas de Wayback Machine por Roberto Eduardo Celis Robles · Fondo Thoth AC. Generado el ${catalogo.generado}.`),
         parcial && el('p', { class: 'etiqueta' },
           `Versión parcial: ${catalogo.publicaciones.length} de ${catalogo.totalInventario} publicaciones.`)),
       formulario, caja);
@@ -251,7 +251,10 @@
         draggable: 'false', onload: quitar,
         onerror: () => {
           quitar();
-          escenario.replaceChildren(el('p', { class: 'aviso', role: 'alert' }, 'No se pudo abrir la imagen. ¿Sigue conectado el disco?'));
+          escenario.replaceChildren(el('p', { class: 'aviso', role: 'alert' },
+            location.protocol === 'file:'
+              ? 'No se pudo abrir la imagen. ¿Sigue conectado el disco?'
+              : 'Esta página aún está en proceso de subida a Internet Archive o no se conservó.'));
         },
       });
       escenario.classList.toggle('ampliado', zoom > 1);
