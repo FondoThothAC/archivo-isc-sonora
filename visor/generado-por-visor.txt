@@ -1,0 +1,1 @@
+Carpeta derivada. Se puede borrar y regenerar.

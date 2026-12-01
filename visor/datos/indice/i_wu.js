@@ -1,0 +1,1 @@
+ARCHIVO.recibir("indice","wu",{"wu":{"102":[2],"370":[5],"458":[3],"516":[10]},"wuhan":{"89":[4]},"wunderhorn":{"457":[7]},"wunderschonen":{"102":[2]},"wupperta":{"113":[1]},"wuppertal":{"113":[1],"370":[5]},"wurd":{"454":[2]}});

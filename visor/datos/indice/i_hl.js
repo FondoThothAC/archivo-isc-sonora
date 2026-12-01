@@ -1,0 +1,1 @@
+ARCHIVO.recibir("indice","hl",{"hl":{"353":[6],"419":[12]},"hlamusicanosune":{"382":[16],"500":[16]},"hlautas":{"553":[68]},"hlecras":{"518":[11]},"hlelel":{"57":[4]},"hler":{"370":[5]},"hlexico":{"553":[22]},"hloyse":{"553":[16]}});

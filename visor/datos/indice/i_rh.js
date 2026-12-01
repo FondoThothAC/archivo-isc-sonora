@@ -1,0 +1,1 @@
+ARCHIVO.recibir("indice","rh",{"rh":{"523":[10]},"rhapsodic":{"515":[13]},"rhapsody":{"484":[2]},"rhein":{"102":[2],"164":[7],"520":[7]},"rheingau":{"164":[5,7]},"rheingold":{"90":[3,4,6]},"rheinische":{"164":[7]},"rheinland":{"461":[2]},"rhenum":{"89":[4,5]},"rhett":{"188":[3]},"rhizophora":{"495":[37,39]},"rhus":{"551":[6]},"rhythm":{"48":[5],"515":[4]},"rhythmic":{"67":[3]}});

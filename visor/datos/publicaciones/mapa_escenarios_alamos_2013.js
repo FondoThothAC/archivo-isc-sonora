@@ -1,0 +1,1 @@
+ARCHIVO.recibir("publicacion","mapa_escenarios_alamos_2013",[{"n":1,"texto":"Colonia\nNueva.\nColonia\nLa Esmeralda\ne,\nBarrio Ne\nOlasAltas Y\nEscuela secundaria.\nGeneral Adrián Salas | Colonia\nMade Nueva Creación\nColonia\nHacienda Vieja\nColonia\nEl Rastro","origen":"ocr"}]);

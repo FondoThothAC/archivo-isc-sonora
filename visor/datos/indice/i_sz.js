@@ -1,0 +1,1 @@
+ARCHIVO.recibir("indice","sz",{"szary":{"519":[26],"543":[8]},"szczepaniak":{"351":[3]},"szeghy":{"85":[8]},"szeinblum":{"520":[7]},"szerying":{"403":[4]},"szeryng":{"49":[3,4]},"szhiper":{"520":[7]},"szpilman":{"172":[5]},"szporer":{"176":[12],"535":[2,26,27]},"szuchmacher":{"265":[4],"531":[4]},"szymanska":{"266":[33]}});

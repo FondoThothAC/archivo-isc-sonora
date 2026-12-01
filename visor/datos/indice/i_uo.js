@@ -1,0 +1,1 @@
+ARCHIVO.recibir("indice","uo",{"uo":{"253":[11],"523":[4],"539":[1]},"uoficialmenteel":{"553":[13]},"uog":{"539":[1]},"uoismaja":{"539":[1]},"uonnejeppag":{"523":[3]},"uoo":{"539":[1]},"uoucacion":{"521":[26]},"uozulp":{"539":[1]}});

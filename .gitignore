@@ -1,0 +1,10 @@
+# Archivos pesados (imágenes en archive.org) y cachés locales
+original/
+ocr/
+registro/
+visor.nuevo/
+._*
+.DS_Store
+herramientas/descargar/descargar-iscsonora
+herramientas/descargar/descargar-v2
+herramientas/visor/generar-visor

@@ -1,0 +1,1 @@
+ARCHIVO.recibir("indice","wr",{"wreckers":{"90":[4,6]},"wrenching":{"210":[6]},"wright":{"215":[3]},"writers":{"516":[15]},"writing":{"83":[9]},"written":{"457":[11],"49":[4],"571":[3],"83":[9],"91":[4]},"wrzeacide":{"523":[4]}});
