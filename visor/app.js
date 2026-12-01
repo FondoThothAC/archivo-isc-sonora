@@ -225,6 +225,7 @@
     let n = Math.min(Math.max(Number.parseInt(pedida, 10) || 1, 1), Math.max(p.paginas, 1));
     let zoom = 1;
     let panel = '';
+    let direccion = 0;
 
     const escenario = el('div', { class: 'escenario', tabindex: '0', 'aria-label': 'Página de la publicación' });
     const lateral = el('aside', { class: 'panel', hidden: true });
@@ -234,11 +235,20 @@
     const siguiente = el('button', { type: 'button', class: 'boton principal', onclick: () => ir(n + 1) }, 'Siguiente →');
     const fin = el('div', { class: 'fin', hidden: true });
     const menos = el('button', { type: 'button', class: 'boton', 'aria-label': 'Alejar', onclick: () => acercar(-0.5) }, '−');
+    const nivelZoom = el('span', { class: 'nivel-zoom', 'aria-live': 'polite' }, '100%');
     const mas = el('button', { type: 'button', class: 'boton', 'aria-label': 'Acercar', onclick: () => acercar(0.5) }, '+');
+    const ajustar = el('button', { type: 'button', class: 'boton', onclick: () => fijarZoom(1) }, 'Ajustar');
     const botones = {};
 
-    const pintarPagina = () => {
+    const precargar = (num) => {
+      if (num < 1 || num > p.paginas || p.faltan.includes(num)) return;
+      const pre = new Image();
+      pre.src = rutaPagina(p, num);
+    };
+
+    const pintarPagina = (focoRelativo = null) => {
       if (!p.paginas || p.faltan.includes(n)) {
+        escenario.classList.remove('ampliado');
         escenario.replaceChildren(el('p', { class: 'aviso' }, p.paginas
           ? `La página ${n} no se conservó en el archivo.`
           : 'Esta publicación no se pudo recuperar. En «Ficha» están los enlaces para buscarla.'));
@@ -246,9 +256,22 @@
       }
       const lenta = setTimeout(() => escenario.classList.add('cargando'), 300);
       const quitar = () => { clearTimeout(lenta); escenario.classList.remove('cargando'); };
+      const claseAnim = direccion > 0 ? 'pagina-sig' : (direccion < 0 ? 'pagina-ant' : '');
+      direccion = 0;
       const img = el('img', {
-        src: rutaPagina(p, n), alt: `Página ${n} de ${p.titulo}. El texto está en el botón Texto.`,
-        draggable: 'false', onload: quitar,
+        src: rutaPagina(p, n),
+        class: claseAnim,
+        alt: `Página ${n} de ${p.titulo}. El texto está en el botón Texto.`,
+        draggable: 'false',
+        onload: () => {
+          quitar();
+          if (focoRelativo && zoom > 1) {
+            escenario.scrollLeft = Math.max(0, img.offsetWidth * focoRelativo.x - escenario.clientWidth / 2);
+            escenario.scrollTop = Math.max(0, img.offsetHeight * focoRelativo.y - escenario.clientHeight / 2);
+          }
+          precargar(n + 1);
+          precargar(n - 1);
+        },
         onerror: () => {
           quitar();
           escenario.replaceChildren(el('p', { class: 'aviso', role: 'alert' },
@@ -257,10 +280,16 @@
               : 'Esta página aún está en proceso de subida a Internet Archive o no se conservó.'));
         },
       });
+      img.addEventListener('dblclick', (e) => {
+        const rect = img.getBoundingClientRect();
+        const fx = rect.width ? (e.clientX - rect.left) / rect.width : 0.5;
+        const fy = rect.height ? (e.clientY - rect.top) / rect.height : 0.5;
+        fijarZoom(zoom > 1 ? 1 : 2, { x: fx, y: fy });
+      });
       escenario.classList.toggle('ampliado', zoom > 1);
       if (zoom > 1) img.style.width = `${zoom * 100}%`;
       escenario.replaceChildren(img);
-      escenario.scrollTo(0, 0);
+      if (!focoRelativo) escenario.scrollTo(0, 0);
     };
 
     const copiar = async (texto, estado) => {
@@ -346,27 +375,61 @@
         ...rels.map((r) => el('a', { class: 'boton', href: enlaceLeer(r) }, `Relacionada: ${r.titulo}`)));
     };
 
-    const actualizar = () => {
+    const actualizar = (focoRelativo = null) => {
       contador.textContent = p.paginas ? `Página ${n} de ${p.paginas}` : 'Sin páginas';
       barra.value = p.paginas ? n : 0;
       anterior.disabled = n <= 1;
       siguiente.disabled = n >= p.paginas;
       menos.disabled = zoom <= 1;
       mas.disabled = zoom >= 4;
-      pintarPagina();
+      ajustar.disabled = zoom === 1;
+      nivelZoom.textContent = `${Math.round(zoom * 100)}%`;
+      pintarPagina(focoRelativo);
       pintarPanel();
       pintarFin();
     };
 
     const ir = (destino) => {
       if (destino < 1 || destino > p.paginas || destino === n) return;
+      direccion = destino > n ? 1 : -1;
       n = destino;
       // Cambia la dirección sin volver a construir el lector.
       history.replaceState(null, '', enlaceLeer(p, n));
       actualizar();
     };
 
-    const acercar = (paso) => { zoom = Math.min(4, Math.max(1, zoom + paso)); actualizar(); };
+    const fijarZoom = (nuevoZoom, focoRelativo = null) => {
+      zoom = Math.min(4, Math.max(1, nuevoZoom));
+      actualizar(focoRelativo);
+    };
+
+    const acercar = (paso) => fijarZoom(zoom + paso);
+
+    let arrastre = null;
+    escenario.addEventListener('pointerdown', (e) => {
+      if (zoom <= 1 || e.button !== 0 || e.pointerType === 'touch') return;
+      arrastre = { x: e.clientX, y: e.clientY, sx: escenario.scrollLeft, sy: escenario.scrollTop };
+      escenario.classList.add('arrastrando');
+      escenario.setPointerCapture?.(e.pointerId);
+    });
+    escenario.addEventListener('pointermove', (e) => {
+      if (!arrastre) return;
+      escenario.scrollLeft = arrastre.sx - (e.clientX - arrastre.x);
+      escenario.scrollTop = arrastre.sy - (e.clientY - arrastre.y);
+    });
+    const soltarArrastre = () => {
+      if (!arrastre) return;
+      arrastre = null;
+      escenario.classList.remove('arrastrando');
+    };
+    escenario.addEventListener('pointerup', soltarArrastre);
+    escenario.addEventListener('pointercancel', soltarArrastre);
+
+    escenario.addEventListener('wheel', (e) => {
+      if (!(e.ctrlKey || e.metaKey)) return;
+      e.preventDefault();
+      acercar(e.deltaY < 0 ? 0.5 : -0.5);
+    }, { passive: false });
 
     let toque = null;
     escenario.addEventListener('touchstart', (e) => {
@@ -393,7 +456,8 @@
     main.className = 'lector';
     main.replaceChildren(
       el('header', {}, el('a', { class: 'boton', href: ultimaLista }, '← Catálogo'), el('h1', {}, p.titulo)),
-      el('div', { class: 'herramientas' }, ...Object.values(botones), el('span', { class: 'zoom' }, menos, mas)),
+      el('div', { class: 'herramientas' }, ...Object.values(botones),
+        el('span', { class: 'zoom' }, menos, nivelZoom, mas, ajustar)),
       el('div', { class: 'cuerpo' }, escenario, lateral),
       fin,
       el('nav', { class: 'paso', 'aria-label': 'Páginas' }, anterior, el('div', {}, contador, barra), siguiente));

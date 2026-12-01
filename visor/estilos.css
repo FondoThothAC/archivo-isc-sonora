@@ -67,13 +67,19 @@ mark { background: var(--marca); }
 .lector > header .boton { flex: none; }
 .lector h1 { margin: 0; font-size: 17px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .herramientas { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 12px 8px; }
-.zoom { display: flex; gap: 8px; margin-left: auto; }
+.zoom { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.nivel-zoom { min-width: 3.2rem; text-align: center; font-size: 14px; font-variant-numeric: tabular-nums; color: var(--tinta-suave); }
 .cuerpo { flex: 1; min-height: 0; display: flex; position: relative; }
 .escenario { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; overflow: auto;
   background: var(--lectura); color: #f5f2ea; padding: 8px; }
-.escenario img { max-width: 100%; max-height: 100%; object-fit: contain; background: #fff; }
-.escenario.ampliado { display: block; }
+.escenario img { max-width: 100%; max-height: 100%; object-fit: contain; background: #fff; user-select: none; }
+.escenario.ampliado { display: block; cursor: grab; }
+.escenario.ampliado.arrastrando { cursor: grabbing; }
 .escenario.ampliado img { display: block; max-width: none; max-height: none; margin: 0 auto; }
+@keyframes entrar-sig { from { opacity: 0.45; transform: translateX(18px); } to { opacity: 1; transform: none; } }
+@keyframes entrar-ant { from { opacity: 0.45; transform: translateX(-18px); } to { opacity: 1; transform: none; } }
+.escenario img.pagina-sig { animation: entrar-sig 180ms ease-out; }
+.escenario img.pagina-ant { animation: entrar-ant 180ms ease-out; }
 .escenario.cargando { cursor: progress; }
 .escenario.cargando::after { content: "Cargando…"; position: absolute; left: 16px; bottom: 16px;
   background: #000c; padding: 6px 12px; border-radius: var(--radio); }
@@ -110,4 +116,7 @@ mark { background: var(--marca); }
   .panel { position: absolute; inset: 20% 0 0; width: auto; border-top: 2px solid var(--borde); border-left: 0; }
   .paso .boton { min-width: 0; }
 }
-@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; }
+  .escenario img.pagina-sig, .escenario img.pagina-ant { animation: none; }
+}
