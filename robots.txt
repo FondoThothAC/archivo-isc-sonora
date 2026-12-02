@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://fondothothac.github.io/archivo-isc-sonora/sitemap.xml
