@@ -347,6 +347,7 @@
           ...dato('Páginas faltantes', p.faltan.join(', ')),
           ...dato('Nombre en Issuu', p.slug),
           ...dato('Identificador', p.publicationId), ...dato('Revisión', p.revisionId),
+          ...dato('Enlace permanente (dossier / SEO)', el('a', { href: `visor/fichas/${ruta(p.carpeta)}.html`, target: '_blank', rel: 'noopener noreferrer' }, `visor/fichas/${p.carpeta}.html`)),
           ...dato('Dirección original (necesita internet)', externo(p.issuu)),
           ...dato('Copia en Wayback (necesita internet)', externo(p.wayback))));
         if (rels.length) {

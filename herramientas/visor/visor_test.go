@@ -219,10 +219,15 @@ func TestGenerar(t *testing.T) {
 		}
 	}
 	for _, ruta := range []string{"ABRIR_ARCHIVO.html", "visor/app.js", "visor/miniaturas/uno.jpg",
-		"visor/datos/indice/i_za.js", "visor/datos/publicaciones/perdida.js"} {
+		"visor/datos/indice/i_za.js", "visor/datos/publicaciones/perdida.js",
+		"visor/fichas/uno.html", "sitemap.xml"} {
 		if _, err := os.Stat(filepath.Join(base, ruta)); err != nil {
 			t.Errorf("falta %s", ruta)
 		}
+	}
+	fichaHTML, err := os.ReadFile(filepath.Join(base, "visor/fichas/uno.html"))
+	if err != nil || !strings.Contains(string(fichaHTML), "Hermosillo") || !strings.Contains(string(fichaHTML), "../../index.html#/leer/uno/1") {
+		t.Errorf("ficha HTML inesperada: %v", err)
 	}
 	cat, err := os.ReadFile(filepath.Join(base, "visor/datos/catalogo.js"))
 	if err != nil || !strings.Contains(string(cat), `"titulo":"Cartelera"`) || !strings.Contains(string(cat), `"faltan":[2]`) {

@@ -138,6 +138,7 @@ func generar(ctx context.Context, op opciones) (resumen, error) {
 	}
 
 	fichas := []ficha{}
+	hojasPorDoc := [][]hoja{}
 	textosDocs := []docTexto{}
 	ix := indice{}
 	for i, f := range filas {
@@ -240,6 +241,7 @@ func generar(ctx context.Context, op opciones) (resumen, error) {
 			return res, err
 		}
 		fichas = append(fichas, x)
+		hojasPorDoc = append(hojasPorDoc, hojas)
 		textosDocs = append(textosDocs, docTexto{carpeta: carpeta, coleccion: x.Coleccion, texto: acum.String()})
 		log.Printf("[%d] %s (%d páginas)", res.publicaciones, slug, x.Paginas)
 	}
@@ -267,6 +269,9 @@ func generar(ctx context.Context, op opciones) (resumen, error) {
 		"etiquetas": etiquetasPopulares,
 	}
 	if err := escribirDatos(filepath.Join(nuevo, "datos", "catalogo.js"), "catalogo", "", catalogo); err != nil {
+		return res, err
+	}
+	if err := escribirFichasYSitemap(op.base, nuevo, fichas, hojasPorDoc, time.Now().Format("2006-01-02")); err != nil {
 		return res, err
 	}
 	for _, nombre := range []string{"index.html", "estilos.css", "buscar.js", "app.js", "img/logo-sonora.svg", "img/pleca-sonora.svg"} {
