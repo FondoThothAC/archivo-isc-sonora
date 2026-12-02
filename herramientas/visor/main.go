@@ -20,7 +20,7 @@ import (
 	"time"
 )
 
-//go:embed web/index.html web/estilos.css web/buscar.js web/app.js
+//go:embed web/index.html web/estilos.css web/buscar.js web/app.js web/img/logo-sonora.svg web/img/pleca-sonora.svg
 var sitio embed.FS
 
 const marca = "generado-por-visor.txt"
@@ -269,7 +269,7 @@ func generar(ctx context.Context, op opciones) (resumen, error) {
 	if err := escribirDatos(filepath.Join(nuevo, "datos", "catalogo.js"), "catalogo", "", catalogo); err != nil {
 		return res, err
 	}
-	for _, nombre := range []string{"index.html", "estilos.css", "buscar.js", "app.js"} {
+	for _, nombre := range []string{"index.html", "estilos.css", "buscar.js", "app.js", "img/logo-sonora.svg", "img/pleca-sonora.svg"} {
 		b, err := sitio.ReadFile("web/" + nombre)
 		if err != nil {
 			return res, fmt.Errorf("leer plantilla: %w", err)

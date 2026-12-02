@@ -209,8 +209,12 @@
     main.className = 'catalogo';
     main.replaceChildren(
       el('header', {},
-        el('p', { class: 'insignia-isc' }, 'Instituto Sonorense de Cultura · Acervo Digital 2012–2023'),
-        el('h1', {}, 'Archivo ISC Sonora'),
+        el('div', { class: 'pleca-sonora', 'aria-hidden': 'true' }),
+        el('div', { class: 'cabecera-marca' },
+          el('img', { class: 'logo-isc', src: 'visor/img/logo-sonora.svg', alt: 'Gobierno de Sonora · Instituto Sonorense de Cultura' }),
+          el('div', {},
+            el('p', { class: 'insignia-isc' }, 'Instituto Sonorense de Cultura · Acervo Digital 2012–2023'),
+            el('h1', {}, 'Archivo ISC Sonora'))),
         el('p', {}, `Publicaciones históricas de issuu.com/iscsonora recuperadas desde Wayback Machine por Roberto Eduardo Celis Robles · Fondo Thoth AC. Generado el ${catalogo.generado}.`),
         parcial && el('p', { class: 'etiqueta' },
           `Versión parcial: ${catalogo.publicaciones.length} de ${catalogo.totalInventario} publicaciones.`)),
